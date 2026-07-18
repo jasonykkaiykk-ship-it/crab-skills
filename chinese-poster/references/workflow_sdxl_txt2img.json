@@ -1,0 +1,30 @@
+{
+  "3": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": { "ckpt_name": "sd_xl_base_1.0.safetensors" }
+  },
+  "6": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "masterpiece, best quality, photorealistic, cinematic wuxia martial arts poster background, ink wash painting aesthetic fused with photography, dramatic dark night sky with a glowing full moon, volumetric moonlight god rays, layered misty mountains receding into atmospheric fog, silhouette of a lone warrior in ornate ancient armor standing on a cliff edge, flowing cape, a solitary pine tree on the cliff, golden dust motes drifting in the air, deep blacks with warm gold rim light, strong chiaroscuro, traditional Chinese mythology mood, epic scale, highly detailed, no text, no letters, no words, no watermark, no signature", "clip": ["3", 1] }
+  },
+  "7": {
+    "class_type": "CLIPTextEncode",
+    "inputs": { "text": "text, words, letters, logo, watermark, signature, caption, blurry, low quality, lowres, deformed, extra limbs, extra fingers, modern buildings, neon, cars, people with faces, flat color, cartoon, anime, 3d render", "clip": ["3", 1] }
+  },
+  "5": {
+    "class_type": "EmptyLatentImage",
+    "inputs": { "width": 1024, "height": 1536, "batch_size": 1 }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "inputs": { "seed": 20260717, "steps": 32, "cfg": 7.0, "sampler_name": "dpmpp_2m", "scheduler": "karras", "denoise": 1.0, "model": ["3", 0], "positive": ["6", 0], "negative": ["7", 0], "latent_image": ["5", 0] }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": { "samples": ["10", 0], "vae": ["3", 2] }
+  },
+  "8": {
+    "class_type": "SaveImage",
+    "inputs": { "images": ["9", 0], "filename_prefix": "xuanjiamen_gpu" }
+  }
+}
